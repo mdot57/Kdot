@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+           <head>
+           <title>Login</title>
+           <style>
+body {
+font-family:
+	Arial, sans-serif;
+background-color:
+#0000FF;
+	margin: 0;
+	padding: 0;
+display:
+	flex;
+justify-content:
+	center;
+align-items:
+	center;
+	height: 100vh;
+}
+
+.login-container{
+background-color:
+	white;
+	padding: 30px;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	width: 300px;
+text-align:
+	center;
+}
+
+h1 {
+color:
+#333;
+	margin-bottom: 20px;
+}
+
+input {
+	width: 100%;
+	padding: 10px;
+	margin: 10px 0;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+box-sizing:
+	border-box;
+}
+
+button {
+	width: 100%;
+	padding: 10px;
+	background-color: 808080;
+color:
+	red;
+border:
+	none;
+	border-radius: 5px;
+cursor:
+	pointer;
+}
+
+button:
+hover {
+	background
+color:
+	white;
+border:
+	none;
+cursor:
+	pointer;
+}
+
+.hidden {
+display:
+	none;
+}
+
+.error {
+color:
+	red;
+	font-size: 14px;
+margin-top:
+	-5px;
+}
+</style>
+</head>
+
+
+<html>
+<body>
+<div class="login-container" id="LoginBox">
+	                                <h2>Login</h2>
+	                                <input type="text" id="username" placeholder="Username" />
+	                                        <input type="password" id="password" placeholder="Password" />
+	                                                <div id="errorMsg" class="error hidden"></div>
+		                                                        <button onclick="Login()">Login</button>
+		                                                                </div>
+
+		                                                                <div class="login-container hidden" id="welcomebox">
+			                                                                        <h2>Selamat Datang</h2>
+			                                                                        <p id="welcomeUser"></p>
+			                                                                                <botton onclick="Logout()"></botton>
+			                                                                                        </div>
+			                                                                                        <script>
+			                                                                                        const user = "admin";
+cont pass = "123";
+if (localStoage.getlem)("loginUser") {
+	showWelcome(localStorage.getlem)("loginUser"));
+}
+funcition login() {
+	const uname = document.getElemenByld("username").value.trim();
+	const pwd = document.getElementByld("passwword").value.trim();
+	const errorMsg = doument.getElementByld("errorMsg").value.trim();
+
+	if (!uname||!pwd) {
+		errorMsg.textContent = "Username dan pass word salah." ;
+		errorMsg.classList.remove("hidden");
+		return;
+	}
+
+	if(uname === user && pwd === pass) {
+		localStorage.settitem("loginUser ,uname");
+		showWelcome(uname);
+	} else {
+		errorMsg.textContent = "Username atau passswod salah.";
+		errorMsg.classList.remove("hidden");
+	}
+}
+
+function logout() {
+	localStorage.removeitem("loginUser");
+	document.getElementByld("LoginBox").classList.remove("hidden");
+	document.getElementByld("WelcomeBox")classList.add("hidden");
+	document.getElementByld("errorMsg")classList.add("hidden");
+	document.getElementByld("username").value = "";
+	document.getElementByld("passswod").value ="";
+}
+
+function showWelcome(name) {
+	document.getElementByld("loginBox")classList.add("hidden");
+	document.getElementByld("welcomeBox")classList.remove("hidden");
+	document.getElementByld("welcomeuser")classList.textContent = 'Halo,$(name)`;
+}
+
+</body>
+</html>
